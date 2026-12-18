@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#146c43" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Bảng kê mua hàng - Cơm Long Ninh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client"></script>
@@ -574,7 +577,7 @@ async function saveTemplateToSheet() {
 function fillSampleNote() { $("note-raw-input").value = "Cải ngọt 2 kg 40.000 hành tây 1 kg 15.000 dưa chuột 2 kg 40.000 thịt lợn 1 kg 150.000\nchị Thắm cải ngọt 4kg 100000 nga phong hành tây 1kg 12000"; }
 function clearNoteArea() { $("note-raw-input").value = ""; parsedNoteDraft = []; noteAttachedImageUrl = ""; $("note-photo-status").textContent = "Chưa đính kèm ảnh mới cho ngày đang chọn."; $("parsed-preview-box").classList.add("hidden"); }
 
-let AI_POST_TIMEOUT_MS = 50000, AI_POLL_INTERVAL_MS = 2000, AI_RESEND_AFTER_MS = 8000, AI_MAX_WAIT_MS = 300000;
+let AI_POST_TIMEOUT_MS = 50000, AI_POLL_INTERVAL_MS = 2000, AI_RESEND_AFTER_MS = 8000, AI_MAX_WAIT_MS = 300000; // chờ kết quả AI tối đa 5 phút
 async function submitAIAndGetDraft(payload, onStep) {
   requireAuth();
   const requestId = crypto.randomUUID ? crypto.randomUUID() : newId("REQ");
