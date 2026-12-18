@@ -574,7 +574,7 @@ async function saveTemplateToSheet() {
 function fillSampleNote() { $("note-raw-input").value = "Cải ngọt 2 kg 40.000 hành tây 1 kg 15.000 dưa chuột 2 kg 40.000 thịt lợn 1 kg 150.000\nchị Thắm cải ngọt 4kg 100000 nga phong hành tây 1kg 12000"; }
 function clearNoteArea() { $("note-raw-input").value = ""; parsedNoteDraft = []; noteAttachedImageUrl = ""; $("note-photo-status").textContent = "Chưa đính kèm ảnh mới cho ngày đang chọn."; $("parsed-preview-box").classList.add("hidden"); }
 
-let AI_POST_TIMEOUT_MS = 50000, AI_POLL_INTERVAL_MS = 2000, AI_RESEND_AFTER_MS = 8000, AI_MAX_WAIT_MS = 150000;
+let AI_POST_TIMEOUT_MS = 50000, AI_POLL_INTERVAL_MS = 2000, AI_RESEND_AFTER_MS = 8000, AI_MAX_WAIT_MS = 300000;
 async function submitAIAndGetDraft(payload, onStep) {
   requireAuth();
   const requestId = crypto.randomUUID ? crypto.randomUUID() : newId("REQ");
